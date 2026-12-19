@@ -245,23 +245,30 @@
 }
 
 @media (max-width: 768px) {
+  .hate-player, /* contenedor que envuelve panel + cover, si existe */
+  .hate-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% - 24px);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
   .hate-panel {
     position: relative;
-    width: calc(100% - 32px); /* o 100% si el padre ya tiene padding */
-    max-width: 440px;
-    margin: 0 auto;
+    width: 100%;
     height: auto;
-    min-height: 0;
-    padding: 18px;
+    padding: 20px 18px 28px;
     box-sizing: border-box;
-    overflow: hidden; /* evita que sliders o textos se salgan */
+    overflow: visible;
   }
 
   .hate-cover {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10; /* ajusta a 1 / 1 si tu portada es cuadrada */
-    margin-bottom: 16px;
+    aspect-ratio: 16 / 9; /* ajusta a la proporción exacta de tu recorte radial */
+    margin-top: 0;
     overflow: hidden;
   }
 
@@ -270,12 +277,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  /* Evita que las pistas/sliders fuercen el ancho del panel */
-  .hate-panel * {
-    max-width: 100%;
-    box-sizing: border-box;
+    object-position: center top; /* mantiene el centro del círculo pegado al panel */
   }
 }
 </style>
