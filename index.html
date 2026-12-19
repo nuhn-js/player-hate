@@ -245,22 +245,37 @@
 }
 
 @media (max-width: 768px) {
-  @media (max-width: 768px) {
-  .hate-panel .hate-cover {
+  .hate-panel {
+    position: relative;
+    width: calc(100% - 32px); /* o 100% si el padre ya tiene padding */
+    max-width: 440px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 0;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow: hidden; /* evita que sliders o textos se salgan */
+  }
+
+  .hate-cover {
     position: relative;
     width: 100%;
-    max-width: 100%;
-    aspect-ratio: 1 / 1; /* cambia a 16 / 9 si tu carátula es horizontal */
-    height: auto;
-    flex: 0 0 auto;
+    aspect-ratio: 16 / 10; /* ajusta a 1 / 1 si tu portada es cuadrada */
+    margin-bottom: 16px;
     overflow: hidden;
   }
 
-  .hate-panel .hate-cover img {
+  .hate-cover img {
     display: block;
     width: 100%;
-    max-width: none;
+    height: 100%;
     object-fit: cover;
+  }
+
+  /* Evita que las pistas/sliders fuercen el ancho del panel */
+  .hate-panel * {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 </style>
