@@ -245,23 +245,29 @@
 }
 
 @media (max-width: 768px) {
+  .hate-panel,
+  .hate-cover,
+  .hate-cover * {
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+
   .hate-cover {
     position: relative !important;
-    top: auto !important;
-    bottom: auto !important;
+    width: 100% !important;
     height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
     aspect-ratio: auto !important;
     overflow: visible !important;
+    transform: none !important;
   }
 
   .hate-cover img {
     display: block !important;
     width: 100% !important;
     height: auto !important;
-    max-height: none !important;
+    max-width: 100% !important;
     object-fit: contain !important;
+    object-position: center top !important;
   }
 
   .hate-panel {
