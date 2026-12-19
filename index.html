@@ -245,17 +245,18 @@
 }
 
 @media (max-width: 768px) {
-  .hate-player, /* contenedor que envuelve panel + cover, si existe */
-  .hate-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: calc(100% - 24px);
-    max-width: 680px;
-    height: calc(100% - 24px);
-    max-height: 680px;
-    margin: 0 auto;
-  }
+  .hate-player,
+.hate-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: calc(100% - 24px);
+  max-width: 680px;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
 
   .hate-panel {
     position: relative;
