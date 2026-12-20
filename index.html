@@ -12,12 +12,21 @@ html, body {
     min-height: 100%;
 }
 
+html:has(body) {
+    background-color: #101010;
+
 body {
     min-height: 100vh;
 }
 
+  html:has(body) {
+    background-color: #101010;
+}
 
-    
+html.iframe-mode,
+html.iframe-mode body {
+    background: transparent !important;
+}    
 .hate-card,
 .hate-card * {
   box-sizing: border-box;
@@ -545,5 +554,14 @@ body {
       }
     })();
   </script>
+
+<script>
+if (window.self !== window.top) {
+    document.documentElement.classList.add('iframe-mode');
+}
+</script>
+
+
+  
 </body>
 </html>
